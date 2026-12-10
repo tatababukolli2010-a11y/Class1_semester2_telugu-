@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>తెలుగు లోగిలి – 1వ తరగతి ఆటలు (సెమిస్టర్-2)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans Telugu","Mandali","Ramabhadra","Gautami","Nirmala UI",sans-serif;background:#fff7ec;color:#3b2a1a;min-height:100vh;user-select:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(90deg,#e8407a,#ff8a3d);color:#fff;box-shadow:0 2px 8px #0002}
+header h1{font-size:18px;margin:0;flex:1;line-height:1.35}
+.back{border:0;background:#fff3;color:#fff;font-size:22px;border-radius:12px;width:44px;height:44px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px 12px 30px}
+footer{text-align:center;font-size:13px;color:#8a5a2b;padding:16px 10px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:0;border-radius:20px;padding:14px 10px;color:#fff;cursor:pointer;text-align:center;box-shadow:0 4px 0 #0002;font-family:inherit;transition:transform .1s}
+.card:active{transform:scale(.96)}
+.card .em{font-size:40px;display:block}
+.card .no{font-size:13px;opacity:.9}
+.card .tt{font-size:20px;font-weight:700;display:block;margin:4px 0}
+.card .lt{font-size:14px;background:#fff3;border-radius:10px;padding:2px 8px;display:inline-block}
+.intro{background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:14px;box-shadow:0 2px 6px #0001;font-size:15px;line-height:1.6}
+.glist{display:grid;gap:10px}
+.gbtn{display:flex;align-items:center;gap:12px;border:0;border-radius:16px;background:#fff;padding:12px 14px;font-family:inherit;font-size:18px;cursor:pointer;box-shadow:0 3px 0 #0001;text-align:left;color:#3b2a1a}
+.gbtn .gi{font-size:30px;width:44px;text-align:center}
+.gbtn small{display:block;font-size:13px;color:#8a6a4a}
+.gbtn .st{margin-left:auto;font-size:18px;white-space:nowrap}
+.inst{background:#fff;border-left:6px solid #ff8a3d;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:17px;display:flex;gap:8px;align-items:center}
+.spk{border:0;background:#ffe2c7;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;flex:none}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:20px;padding:4px 12px;box-shadow:0 1px 4px #0001}
+/* read */
+.song{background:#fff;border-radius:20px;padding:12px;box-shadow:0 2px 8px #0001}
+.line{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:12px;font-size:22px;line-height:1.6;transition:background .2s}
+.line.on{background:#fff0b3}
+.line .pb{border:0;background:#ffe2c7;border-radius:50%;width:34px;height:34px;flex:none;cursor:pointer;font-size:15px}
+.w{cursor:pointer;border-radius:6px;padding:0 2px}
+.w.hl{color:#d6246e;font-weight:700}
+.w:active{background:#ffd}
+.bigbtn{border:0;border-radius:16px;padding:12px 18px;font-size:19px;font-family:inherit;cursor:pointer;color:#fff;background:#2fa36b;box-shadow:0 3px 0 #0002;margin:4px}
+.bigbtn.o{background:#ff8a3d}.bigbtn.p{background:#8a4fd8}
+.center{text-align:center}
+/* tiles */
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{border:3px solid #ffd2a8;background:#fff;border-radius:14px;padding:10px 14px;font-size:20px;font-family:inherit;cursor:pointer;color:#3b2a1a;min-width:60px}
+.tile.ok{background:#c9f5d9;border-color:#2fa36b}
+.tile.bad{animation:shake .4s;background:#ffd0d0;border-color:#e44}
+.tile.sel{border-color:#8a4fd8;background:#efe4ff}
+.tile.gone{visibility:hidden}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.slots{display:grid;gap:8px;margin-bottom:16px}
+.slot{min-height:48px;border:2px dashed #e0b48a;border-radius:12px;padding:8px 12px;font-size:19px;background:#fffdf8;display:flex;align-items:center;gap:8px}
+.slot.f{border-style:solid;border-color:#2fa36b;background:#eafbf1}
+.slot b{color:#c07a3a;min-width:22px}
+/* match */
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcols .tile{width:100%;font-size:18px;padding:10px 8px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.mc{height:90px;border-radius:14px;border:0;font-family:inherit;font-size:19px;cursor:pointer;background:linear-gradient(135deg,#ff8a3d,#e8407a);color:#fff;box-shadow:0 3px 0 #0002;padding:4px}
+.mc.up{background:#fff;color:#3b2a1a;border:3px solid #ffd2a8}
+.mc.done{background:#c9f5d9;color:#185c3a;border:3px solid #2fa36b}
+/* pick */
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.pc{border:3px solid #ffd2a8;background:#fff;border-radius:16px;padding:8px;font-family:inherit;cursor:pointer;font-size:16px;color:#3b2a1a}
+.pc .e{font-size:38px;display:block}
+.pc.ok{background:#c9f5d9;border-color:#2fa36b}
+.pc.bad{animation:shake .4s;background:#ffd0d0}
+/* quiz */
+.qcard{background:#fff;border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 2px 8px #0001;margin-bottom:14px}
+.qcard .qe{font-size:54px}
+.qcard .qt{font-size:23px;line-height:1.6;margin-top:6px}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid #ffd2a8;background:#fff;border-radius:16px;padding:12px;font-size:21px;font-family:inherit;cursor:pointer;color:#3b2a1a}
+.opt.ok{background:#c9f5d9;border-color:#2fa36b}
+.opt.bad{background:#ffd0d0;border-color:#e44;animation:shake .4s}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfb .opt{font-size:24px;padding:18px}
+/* falling */
+.arena{position:relative;height:62vh;min-height:360px;border-radius:20px;overflow:hidden;background:linear-gradient(#bfe9ff,#e9f9ff);box-shadow:inset 0 0 0 3px #9fd6f5;touch-action:manipulation}
+.arena.bub{background:linear-gradient(#1b6fa8,#5fc3e4)}
+.fo{position:absolute;padding:8px 12px;border-radius:14px;background:#fff;border:3px solid #ffb36b;font-size:21px;cursor:pointer;white-space:nowrap;font-family:inherit;color:#3b2a1a}
+.arena.bub .fo{border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;padding:4px;background:radial-gradient(circle at 30% 30%,#ffffffee,#bfeaffcc 60%,#7cc8f0aa);border:2px solid #fff;font-size:18px;text-align:center;white-space:normal;line-height:1.2}
+.fo.ok{background:#2fa36b!important;color:#fff;transform:scale(1.25);opacity:0;transition:all .35s}
+.fo.bad{background:#ff6b6b!important;color:#fff;animation:shake .4s}
+.tgt{font-size:20px;color:#d6246e;font-weight:700}
+/* result */
+.res{background:#fff;border-radius:24px;padding:24px 14px;text-align:center;box-shadow:0 2px 10px #0001}
+.res .stars{font-size:52px;letter-spacing:6px}
+.res h2{margin:8px 0;font-size:26px}
+.conf{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall 2.2s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.note{font-size:13px;color:#9a6b3d;margin-top:8px}
+
+.qcard .qt{white-space:pre-line}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+
+header .hp{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}
+.hero{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fff,#ffe9d6);border-radius:24px;padding:16px;margin-bottom:16px;box-shadow:0 3px 10px #0001}
+.hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #ff8a3d;box-shadow:0 4px 12px #0003;flex:none}
+.hero .ht{font-size:22px;font-weight:700;color:#d6246e;line-height:1.4}
+.hero .hs{font-size:15px;color:#7a5530;margin-top:4px;line-height:1.6}
+@media(max-width:420px){.hero img{width:96px;height:96px}.hero .ht{font-size:19px}}
+.sec{font-size:20px;margin:18px 4px 10px;color:#7a3a10}
+footer{font-size:15px;font-weight:700;color:#b0306a}
+.wa{display:inline-block;margin-top:12px;background:#25d366;color:#fff;text-decoration:none;padding:12px 20px;border-radius:24px;font-size:18px;box-shadow:0 3px 0 #0002}
+.wa.yt{background:#ff0000}
+.wal{font-size:12px;font-weight:400;color:#6b6b6b;margin-top:6px;word-break:break-all}
+footer{display:flex;flex-direction:column;align-items:center}
+</style>
+</head>
+<body>
+<header><button class="back" id="back" aria-label="వెనుకకు">⬅</button><h1 id="ttl">తెలుగు లోగిలి ఆటలు</h1><img class="hp" id="hp" alt="ఉపాధ్యాయుడు"></header>
+<main id="app"></main>
+<footer>ఈ యాప్ ఉపాధ్యాయుడు కొల్లి తాతబాబుచే డిజైన్ చేయబడినది<a class="wa" href="https://whatsapp.com/channel/0029VbEYdSF2kNFzgLrFXM0t" target="_blank" rel="noopener">📢 వాట్సాప్ ఛానల్‌లో చేరండి</a><div class="wal">https://whatsapp.com/channel/0029VbEYdSF2kNFzgLrFXM0t</div><a class="wa yt" href="https://youtube.com/@jahnavikolli7351?si=7EeUogMzV7jtUh9D" target="_blank" rel="noopener">▶️ యూట్యూబ్ ఛానల్ సబ్‌స్క్రైబ్ చేసుకోండి</a><div class="wal">https://youtube.com/@jahnavikolli7351</div></footer>
+<script>
+const PHOTO="data:image/jpeg;base64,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";
+document.getElementById('hp').src=PHOTO;
+/* ---------------- HELPERS ---------------- */
+const app=document.getElementById('app'),ttl=document.getElementById('ttl'),backBtn=document.getElementById('back');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let stars={};try{stars=JSON.parse(localStorage.getItem('c1s2telugustars')||'{}')}catch(e){}
+function saveStar(k,v){if((stars[k]||0)<v){stars[k]=v;try{localStorage.setItem('c1s2telugustars',JSON.stringify(stars))}catch(e){}}}
+let timers=[];function clearTimers(){timers.forEach(t=>{clearTimeout(t);clearInterval(t);cancelAnimationFrame(t)});timers=[]}
+/* sound */
+let AC=null;
+function tone(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const now=AC.currentTime;(ok?[660,880]:[220,170]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+i*.1);g.gain.exponentialRampToValueAtTime(ok?.25:.08,now+i*.1+.02);g.gain.exponentialRampToValueAtTime(.0001,now+i*.1+.18);o.connect(g).connect(AC.destination);o.start(now+i*.1);o.stop(now+i*.1+.2)})}catch(e){}}
+/* speech */
+let teVoice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();teVoice=v.find(x=>/^te/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,onend){if(!('speechSynthesis' in window)){onend&&onend();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[‘’'"!?…,.:;]/g,' '));u.lang='te-IN';if(teVoice)u.voice=teVoice;u.rate=.8;let done=false;const fin=()=>{if(!done){done=true;onend&&onend()}};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);if(onend)timers.push(setTimeout(fin,Math.max(2500,t.length*260)))}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}}
+function confetti(){const em=['🎉','⭐','🌸','🎈','✨','🌟'];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='conf';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function inst(text){return `<div class="inst"><button class="spk" data-say="${esc(text)}">🔊</button><span>${esc(text)}</span></div>`}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+
+
+const SONGS=[
+{n:9,t:'ఆట',lt:'ఆ, ట',tl:['ఆ','ట'],e:'⚽',c:'#e8407a',
+lines:['ఆటలంటే మాకిష్టం','పాటలంటే మాకిష్టం','ఆటలకన్నా పాటలకన్నా','అల్లరిపనులే మాకిష్టం','కొత్తదుస్తులు మాకిష్టం','పౌడరు తిలకం మాకిష్టం','దుస్తులకన్నా పౌడరుకన్నా','మట్టిలో ఆటలు మాకిష్టం','వెన్నెలంటే మాకిష్టం','వానలంటే మాకిష్టం','వెన్నెలకన్నా వానలకన్నా','అమ్మ ముద్దులే మాకిష్టం'],
+games:[{type:'read'},
+{type:'pick',t:'మాకిష్టం!',okSay:' మాకిష్టం',badSay:' పాటలో లేదు',h:'పాటలో "మాకిష్టం" అన్నవాటిని మాత్రమే నొక్కండి',
+ good:[['⚽','ఆటలు'],['🎵','పాటలు'],['😜','అల్లరిపనులు'],['👕','కొత్తదుస్తులు'],['🧴','పౌడరు'],['🔴','తిలకం'],['🏖️','మట్టిలో ఆటలు'],['🌕','వెన్నెల'],['🌧️','వానలు'],['😘','అమ్మ ముద్దులు']],
+ bad:[['📺','టీవీ'],['📱','ఫోన్'],['🍫','చాక్లెట్'],['🚗','కారు']]},
+{type:'fill'},
+{type:'bubbles',t:'ఆ, ట బుడగలు',h:'"ఆ" లేదా "ట" ఉన్న పదాల బుడగలనే పేల్చండి',
+ good:['ఆట','ఆవు','ఆకు','టమాట','టపాకాయ','పాట','మాట','తోట','ఆటలు','బొట్టు','ఆరు','కోట'],
+ bad:['జడ','దండ','ఇల్లు','ఈగ','మల్లె','వాన','పూలు','అమ్మ','గుడి','కలం']},
+{type:'order',h:'పాట పాదాలను సరైన వరుసలో నొక్కండి'}]},
+
+{n:10,t:'జడ – దండ',lt:'జ, ద',tl:['జ','ద'],e:'💐',c:'#ff8a3d',
+lines:['సీతమ్మ వాకిట సిరిమల్లె చెట్టు','సిరిమల్లె చెట్టేమో విరగబూసింది','చెట్టు వంచకుండా కొమ్మ వంచండి','కొమ్మ విరగకుండా పూలు కోయండి','కోసిన పూలన్నీ దండ గుచ్చండి','దండ తీసుకువెళ్ళి సీతకివ్వండి','రాముడంపాడమ్మ సిరిమల్లె దండ','ముడుచుకో సీతమ్మ ముచ్చటగ జడనిండ'],
+games:[{type:'read'},
+{type:'order',t:'దండ ఎలా చేశారు?',h:'దండ తయారైన పనులను వరుసగా నొక్కండి',
+ items:['🌳 సిరిమల్లె చెట్టు విరగబూసింది','🌿 కొమ్మ వంచండి','🌼 పూలు కోయండి','💐 దండ గుచ్చండి','🎁 సీతకివ్వండి','👧 జడనిండ ముడుచుకో']},
+{type:'quiz',qs:[['🏡','సిరిమల్లె చెట్టు ఎవరి వాకిట ఉంది?','సీతమ్మ',['సీతమ్మ','రాముడు','అమ్మ']],
+ ['🌳','ఏది వంచకుండా కొమ్మ వంచాలి?','చెట్టు',['చెట్టు','పువ్వు','దండ']],
+ ['🌿','పూలు కోసేటప్పుడు ఏది విరగకూడదు?','కొమ్మ',['కొమ్మ','ఆకు','జడ']],
+ ['💐','కోసిన పూలను ఏం చేయాలి?','దండ గుచ్చాలి',['దండ గుచ్చాలి','పారవేయాలి','తినాలి']],
+ ['🤴','సిరిమల్లె దండను ఎవరు పంపారు?','రాముడు',['రాముడు','సీతమ్మ','కృష్ణుడు']],
+ ['👧','దండను ఎక్కడ ముడుచుకోవాలి?','జడ',['జడ','చేయి','మెడ']]]},
+{type:'catch',t:'జ, ద పదాలు పట్టుకో',h:'"జ" లేదా "ద" ఉన్న పదాలనే పట్టుకోండి',
+ good:['జడ','దండ','జలం','జల్లెడ','దండం','దంతం','దయ','వనజ','గద','జగం','దారం','జాజి'],
+ bad:['ఆట','ఇల్లు','ఎలుక','పాట','ఈగ','కొమ్మ','పూలు','చెట్టు','ఒడి','మల్లె']},
+{type:'fill'}]},
+
+{n:11,t:'ఇల్లు – ఈగ',lt:'ఇ, ఈ',tl:['ఇ','ఈ'],e:'🪰',c:'#2fa36b',
+lines:['ఈగా! ఈగా! వెళ్ళిపో','ఇల్లు విడిచి వెళ్ళిపో','సుబ్బరంగ నువ్వుంటే','చెప్పకుండా నే వెళ్తా','దోమా! దోమా! వెళ్ళిపో','దూరంగా వెళ్ళిపో','మురుగునీరు లేకుంటే','తిరిగైనా చూడను పో'],
+games:[{type:'read'},
+{type:'catch',icon:'🪰',t:'ఈగను తోలు!',h:'"ఇ" లేదా "ఈ" ఉన్న ఈగలనే నొక్కి తోలండి',
+ good:['ఇల్లు','ఇటుక','ఇడ్లీ','ఈల','ఈగ','ఈక','ఈత','ఇక','ఇసుక','ఈడు'],
+ bad:['ఆట','దండ','ఎలుక','ఒడి','దోమ','పూలు','జడ','అమ్మ','మట్టి']},
+{type:'tf',qs:[['ఈగను ఇల్లు విడిచి వెళ్ళమన్నారు.',1],['ఇల్లు సుబ్బరంగా ఉంటే ఈగ వెళ్ళిపోతుంది.',1],['మురుగునీరు ఉంటే దోమలు రావు.',0],['దోమను దూరంగా వెళ్ళమన్నారు.',1],['ఇల్లు మురికిగా ఉంటే ఈగలు రావు.',0],['ఆహారం మీద మూత పెట్టాలి.',1],['మురుగునీరు లేకుంటే దోమ తిరిగి చూడదు.',1]]},
+{type:'match',t:'ఎవరు ఏమన్నారు?',h:'ఎడమవైపు దానిని నొక్కి, దాని జతను కుడివైపు నొక్కండి',
+ pairs:[['ఈగా! ఈగా!','ఇల్లు విడిచి వెళ్ళిపో'],['దోమా! దోమా!','దూరంగా వెళ్ళిపో'],['సుబ్బరంగ నువ్వుంటే','చెప్పకుండా నే వెళ్తా'],['మురుగునీరు లేకుంటే','తిరిగైనా చూడను పో']]},
+{type:'fill'}]},
+
+{n:12,t:'ఎలుకమ్మ',lt:'ఎ, ఏ, ఐ',tl:['ఎ','ఏ','ఐ'],e:'🐭',c:'#8a4fd8',
+lines:['ఎక్కడికెళ్ళావ్ ఎలుకమ్మా?','చేలోకెళ్ళా చిట్టెమ్మా!','ఎట్లా వెళ్ళావ్ ఎలుకమ్మా?','చీకటి చాటున చిన్నమ్మా!','ఏమేం తెచ్చావ్ ఎలుకమ్మా?','గింజలు తెచ్చా బుజ్జమ్మా!','ఎక్కడ దాచావ్ ఎలుకమ్మా?','కలుగులో దాచా కన్నమ్మా!','ఎన్నాళ్ళొస్తాయ్ ఎలుకమ్మా?','ఐదేళ్ళొస్తాయ్ ఎల్లమ్మా!'],
+games:[{type:'read'},
+{type:'match',t:'ఎలుకమ్మ జవాబులు',h:'ప్రశ్నను నొక్కి, ఎలుకమ్మ జవాబును నొక్కండి',
+ pairs:[['ఎక్కడికెళ్ళావ్?','చేలోకెళ్ళా'],['ఎట్లా వెళ్ళావ్?','చీకటి చాటున'],['ఏమేం తెచ్చావ్?','గింజలు తెచ్చా'],['ఎక్కడ దాచావ్?','కలుగులో దాచా'],['ఎన్నాళ్ళొస్తాయ్?','ఐదేళ్ళొస్తాయ్']]},
+{type:'bubbles',t:'ఎ, ఏ, ఐ బుడగలు',h:'"ఎ", "ఏ", "ఐ" ఉన్న బుడగలనే పేల్చండి',
+ good:['ఎలుక','ఏతం','ఐదు','ఎద్దు','ఏనుగు','ఎవరు','ఏడు','ఎండ','ఐరావతం','ఏరు','ఎర'],
+ bad:['ఆట','ఇల్లు','ఒడి','ఓడ','దండ','ఈగ','అమ్మ','గింజ','కలుగు']},
+{type:'quiz',qs:[['🌾','ఎలుకమ్మ ఎక్కడికి వెళ్ళింది?','చేలోకి',['చేలోకి','బడికి','గుడికి']],
+ ['🌑','ఎలుకమ్మ ఎలా వెళ్ళింది?','చీకటి చాటున',['చీకటి చాటున','బస్సులో','ఎండలో']],
+ ['🌽','ఎలుకమ్మ ఏమి తెచ్చింది?','గింజలు',['గింజలు','పూలు','పండ్లు']],
+ ['🕳️','గింజలను ఎక్కడ దాచింది?','కలుగులో',['కలుగులో','చెట్టుపై','ఇంట్లో']],
+ ['✋','గింజలు ఎన్నేళ్ళు వస్తాయి?','ఐదేళ్ళు',['ఐదేళ్ళు','రెండేళ్ళు','పదేళ్ళు']]]},
+{type:'order',h:'పాట పాదాలను సరైన వరుసలో నొక్కండి'}]},
+
+{n:13,t:'అమ్మ ఒడి',lt:'ఒ, ఓ, ఔ',tl:['ఒ','ఓ','ఔ'],e:'🏫',c:'#d6246e',
+lines:['ఇది మా బడి','ఇది మా గుడి','ఇది మా అమ్మ ఒడి','ఓరిమితో మరి నేరిమితో','బతుకును దిద్దే అమ్మ ఒడి','మా మనసులకు వెలుగిస్తుంది','మా భవితకు నవతను తెస్తుంది','ఇది మా బడి','ఇది మా గుడి','ఇది మా అమ్మ ఒడి.'],
+games:[{type:'read'},
+{type:'quiz',qs:[['🏫','"ఇది మా బడి, ఇది మా ___"','గుడి',['గుడి','ఇల్లు','తోట']],
+ ['🤱','బడి మనకు ఏమిటి?','అమ్మ ఒడి',['అమ్మ ఒడి','ఆట స్థలం','అంగడి']],
+ ['🌟','బడి మా మనసులకు ఏమిస్తుంది?','వెలుగు',['వెలుగు','చీకటి','నిద్ర']],
+ ['🌱','బడి మా భవితకు ఏమి తెస్తుంది?','నవత',['నవత','భయం','అలసట']],
+ ['💗','"ఓరిమితో మరి ___తో"','నేరిమి',['నేరిమి','కోపం','ఆట']]]},
+{type:'catch',t:'ఒ, ఓ, ఔ పదాలు పట్టుకో',h:'"ఒ", "ఓ", "ఔ" ఉన్న పదాలనే పట్టుకోండి',
+ good:['ఒడి','ఒంటె','ఓడ','ఓరిమి','ఔషధం','ఒక','ఓటు','ఒడ్డు','ఓర్పు','ఔను'],
+ bad:['ఎలుక','ఈగ','ఆట','అమ్మ','బడి','గుడి','దండ','ఇల్లు','మనసు']},
+{type:'order',items:['ఇది మా బడి','ఇది మా గుడి','ఇది మా అమ్మ ఒడి','ఓరిమితో మరి నేరిమితో','బతుకును దిద్దే అమ్మ ఒడి','మా మనసులకు వెలుగిస్తుంది','మా భవితకు నవతను తెస్తుంది'],h:'పాట పాదాలను సరైన వరుసలో నొక్కండి'},
+{type:'fill'}]},
+
+{n:14,t:'మేఘం – ఛత్రం',lt:'ఋ, ఖ, ఘ, ఛ, ఝ',tl:['ఋ','ఖ','ఘ','ఛ','ఝ'],e:'☂️',c:'#1b8fc6',
+lines:['ఆటల పాటల పిల్లల్లారా','విన్నారా మీరీ మాటలు','ఋషి అన్నా ముని అన్నా ఒకటే ఒకటే','ఝషమన్నా చేపన్నా ఒకటే ఒకటే','నఖమన్నా గోరన్నా ఒకటే ఒకటే','ఖగమన్నా పక్షన్నా ఒకటే ఒకటే','మేఘమన్నా మొయిలన్న ఒకటే ఒకటే','ఛత్రమన్నా గొడుగన్నా ఒకటే ఒకటే','అర్థం ఒకటే మాటలు వేరు','వస్తువు ఒకటే పేర్లే వేరు'],
+games:[{type:'read'},
+{type:'match',t:'ఒకటే ఒకటే!',h:'ఒకే అర్థం ఉన్న మాటలను జతపరచండి',
+ pairs:[['🧘 ఋషి','ముని'],['🐟 ఝషం','చేప'],['💅 నఖం','గోరు'],['🐦 ఖగం','పక్షి'],['☁️ మేఘం','మొయిలు'],['☂️ ఛత్రం','గొడుగు']]},
+{type:'memory',t:'జంట కార్డులు',h:'కార్డులు తిప్పి ఒకే అర్థం గల జంటలను కనుగొనండి',
+ pairs:[['ఋషి','ముని'],['ఝషం','చేప'],['నఖం','గోరు'],['ఖగం','పక్షి'],['మేఘం','మొయిలు'],['ఛత్రం','గొడుగు']]},
+{type:'bubbles',t:'ఋ, ఖ, ఘ, ఛ, ఝ బుడగలు',h:'"ఋ, ఖ, ఘ, ఛ, ఝ" ఉన్న బుడగలనే పేల్చండి',
+ good:['ఋషి','ఖగం','మేఘం','ఛత్రం','ఝషం','నఖం','ముఖం','శంఖం','ఘటం','ఋతువు','ఝరి'],
+ bad:['ముని','చేప','గోరు','పక్షి','గొడుగు','మొయిలు','మాటలు','పేరు','వస్తువు']},
+{type:'fill'}]},
+
+{n:15,t:'పాఠశాల పండుగ',lt:'ఠ, ఢ, ణ, థ, ధ',tl:['ఠ','ఢ','ణ','థ','ధ'],e:'🥁',c:'#c9762b',
+lines:['పండుగండి పండుగ','పాఠశాల పండుగ','పిల్లలంత చేరిరి','సందడెంతొ చేసిరి','ఢంకా మోగించిరి','వీణను వాయించిరి','పాటలెన్నొ పాడిరి','వింత కథలు చెప్పిరి','నాటకాలు ఆడిరి','నాట్యములే చేసిరి','బహుమతులే గెల్చిరి','బంధుజనులు మెచ్చిరి'],
+games:[{type:'read'},
+{type:'match',t:'పండుగలో ఏం చేశారు?',h:'ఎడమ మాటను నొక్కి, కుడివైపు సరైన పనిని నొక్కండి',
+ pairs:[['🥁 ఢంకా','మోగించిరి'],['🪕 వీణను','వాయించిరి'],['🎵 పాటలు','పాడిరి'],['📖 కథలు','చెప్పిరి'],['🎭 నాటకాలు','ఆడిరి'],['💃 నాట్యములే','చేసిరి'],['🏆 బహుమతులే','గెల్చిరి'],['👨‍👩‍👧 బంధుజనులు','మెచ్చిరి']]},
+{type:'catch',t:'ఠ, ఢ, ణ, థ, ధ పట్టుకో',h:'"ఠ, ఢ, ణ, థ, ధ" ఉన్న పదాలనే పట్టుకోండి',
+ good:['పాఠశాల','ఢంకా','వీణ','కథ','బంధువు','రథం','మఠం','ధనం','బాణం','గణం','ధనుస్సు','పాఠం'],
+ bad:['పండుగ','పాట','వింత','నాటకం','బహుమతి','పిల్లలు','సందడి','దండ','టమాట']},
+{type:'order',h:'పండుగ పాట పాదాలను వరుసలో నొక్కండి'},
+{type:'fill'}]},
+
+{n:16,t:'శుభదాయిని',lt:'ఫ, భ, శ, ష, హ, ళ, క్ష',tl:['ఫ','భ','శ','ష','హ','ళ','క్ష'],e:'🏺',c:'#b03a8a',
+lines:['సిరులనిచ్చే కన్నతల్లీ','శుభము గూర్చే కల్పవల్లీ','ఎల్లవేళల నీదు కృప వెద','జల్లి బ్రోవవె పాలవెల్లి','పౌరుషముతో తెలుగు వీరుల','తీర్చిదిద్దిన తల్లివమ్మా','మోక్ష పదమిల చూపవే','వనజాక్షి మా అమ్మరో'],
+games:[{type:'read'},
+{type:'quiz',t:'ఏ అక్షరం ఉంది?',qs:[['🏺','"కలశం" లో ఉన్న అక్షరం ఏది?','శ',['శ','స','ష']],
+ ['💪','"పౌరుషం" లో ఉన్న అక్షరం ఏది?','ష',['ష','శ','స']],
+ ['🙏','"శుభం" లో ఉన్న అక్షరం ఏది?','భ',['భ','బ','ఫ']],
+ ['🍎','"ఫలం" లో ఉన్న అక్షరం ఏది?','ఫ',['ఫ','ప','భ']],
+ ['🦢','"హంస" లో ఉన్న అక్షరం ఏది?','హ',['హ','మ','న']],
+ ['🕰️','"ఎల్లవేళల" లో ఉన్న అక్షరం ఏది?','ళ',['ళ','ల','డ']],
+ ['🪷','"మోక్షం" లో ఉన్న అక్షరం ఏది?','క్ష',['క్ష','క','ష']]]},
+{type:'bubbles',t:'కొత్త అక్షరాల బుడగలు',h:'"ఫ, భ, శ, ష, హ, ళ, క్ష" ఉన్న బుడగలనే పేల్చండి',
+ good:['శుభం','కలశం','ఫలం','భవనం','పౌరుషం','హంస','మోక్షం','వనజాక్షి','వేళ','శంఖం','పళ్ళెం','పక్షి'],
+ bad:['తల్లి','పాల','సిరులు','తెలుగు','అమ్మ','వీరులు','పదము','కన్న','కల్పవల్లి']},
+{type:'order',h:'పాట పాదాలను సరైన వరుసలో నొక్కండి'},
+{type:'fill'}]},
+
+{n:17,t:'గలగల మాటలు',lt:'అక్షరమాల – జంట పదాలు',tl:[],e:'🌧️',c:'#2b7fb8',
+lines:['గలగల గలగల సవ్వడితో','కిలకిల కిలకిల నవ్వులతో','బిరబిర బిరబిర నడిచాము','గబగబ గబగబ పోయాము','దమదమ దమదమ దమరులు మోగెను','సుడివడి సుడివడి గాలులు వీచెను','పెళపెళ పెళపెళ ఉరుములు ఉరిమెను','తళతళ తళతళ మెరుపులు మెరిసెను','చిటపట చిటపట చినుకులు కురిసెను','జలజల జలజల ఏరులు పారెను','కలకల కలకల పూవులు విరిసెను','వడివడి వడివడి పూలు కోసుకొని','చకచక చకచక మాలలు కట్టి','బిలబిల బిలబిల గుడికి చేరుకొని','దేవుని మెడలో దండలు వేసి','దీవెనలిమ్మని మొక్కితిమి'],
+games:[{type:'read'},
+{type:'match',t:'ఏది ఎలా?',h:'వస్తువును నొక్కి, దాని జంట పదాన్ని నొక్కండి',
+ pairs:[['😄 నవ్వులు','కిలకిల'],['🥁 దమరులు','దమదమ'],['💨 గాలులు','సుడివడి'],['⛈️ ఉరుములు','పెళపెళ'],['⚡ మెరుపులు','తళతళ'],['🌧️ చినుకులు','చిటపట'],['🏞️ ఏరులు','జలజల'],['🌸 పూవులు','కలకల']]},
+{type:'memory',t:'జంట కార్డులు',h:'కార్డులు తిప్పి సరైన జంటలను కనుగొనండి',
+ pairs:[['చినుకులు','చిటపట'],['మెరుపులు','తళతళ'],['ఉరుములు','పెళపెళ'],['ఏరులు','జలజల'],['నవ్వులు','కిలకిల'],['మాలలు','చకచక']]},
+{type:'catch',icon:'💧',t:'జంట పదాల చినుకులు',h:'జంట పదాలు (గలగల లాంటివి) ఉన్న చినుకులనే పట్టుకోండి',
+ good:['గలగల','కిలకిల','బిరబిర','గబగబ','దమదమ','తళతళ','చిటపట','జలజల','కలకల','చకచక','బిలబిల','పెళపెళ','వడివడి'],
+ bad:['పూవులు','మాలలు','గుడి','దేవుడు','ఏరులు','మెరుపులు','దండలు','గాలులు','నవ్వులు']},
+{type:'fill'}]},
+
+{n:18,t:'గుణింతాలం',lt:'గుణింతపు గుర్తులు',tl:[],e:'🔤',c:'#5a6ad6',
+lines:['గుణింతాలం… గుణింతాలం','అచ్చుల మారు రూపాలం','హల్లులకే మేం ప్రాణాలం',"'అ' కు గుర్తు తలకట్టు","'ఆ' కు గుర్తు దీర్ఘం","'ఇ' కు గుర్తు గుడి","'ఈ' కు గుర్తు గుడిదీర్ఘం","'ఉ' కు గుర్తు కొమ్ము","'ఊ' కు గుర్తు కొమ్ముదీర్ఘం","'ఋ' కు గుర్తు ఋత్వం","'ౠ' కు గుర్తు ఋత్వదీర్ఘం","'ఎ' కు గుర్తు ఎత్వం","'ఏ' కు గుర్తు ఏత్వం","'ఐ' కు గుర్తు ఐత్వం","'ఒ' కు గుర్తు ఒత్వం","'ఓ' కు గుర్తు ఓత్వం","'ఔ' కు గుర్తు ఔత్వం"],
+games:[{type:'read'},
+{type:'match',t:'గుర్తు పేరు',h:'అచ్చును నొక్కి, దాని గుర్తు పేరును నొక్కండి',rand:6,
+ pairs:[['అ','తలకట్టు'],['ఆ','దీర్ఘం'],['ఇ','గుడి'],['ఈ','గుడిదీర్ఘం'],['ఉ','కొమ్ము'],['ఊ','కొమ్ముదీర్ఘం'],['ఋ','ఋత్వం'],['ఎ','ఎత్వం'],['ఏ','ఏత్వం'],['ఐ','ఐత్వం'],['ఒ','ఒత్వం'],['ఓ','ఓత్వం'],['ఔ','ఔత్వం']]},
+{type:'quiz',t:'గుణింతం కట్టు',gen:'gun'},
+{type:'memory',t:'అచ్చు – గుణింతం',h:'అచ్చును, దాని "క" గుణింతాన్ని జతగా కనుగొనండి',rand:6,
+ pairs:[['అ','క'],['ఆ','కా'],['ఇ','కి'],['ఈ','కీ'],['ఉ','కు'],['ఊ','కూ'],['ఎ','కె'],['ఏ','కే'],['ఐ','కై'],['ఒ','కొ'],['ఓ','కో'],['ఔ','కౌ']]},
+{type:'bubbles',t:'గుడి (ి) బుడగలు',h:'"గుడి" గుర్తు ( ి ) ఉన్న అక్షరాల బుడగలనే పేల్చండి',
+ good:['కి','గి','మి','ది','బి','పి','టి','ని','లి','రి','సి'],
+ bad:['కీ','కు','కె','కా','కొ','మీ','గు','దా','బే','పో']}]}
+];
+
+
+/* ---------------- DATA ---------------- */
+/* pics: [emoji, word, syllables...] */
+const LESSONS=[
+{n:9,t:'ఆట',lt:'ఆ, ట',e:'⚽',c:'#e8407a',
+ pics:[['🐄','ఆవు','ఆ','వు'],['🍃','ఆకు','ఆ','కు'],['🍅','టమాట','ట','మా','ట'],['🧨','టపాకాయ','ట','పా','కా','య'],['🔔','గంట','గం','ట'],['🔥','మంట','మం','ట'],['🌾','పంట','పం','ట'],['🍳','వంట','వం','ట']],
+ letters:['ఆ','ట'],
+ sort:{a:'ఆ',b:'ట',wa:['ఆట','ఆవు','ఆకు','ఆలయం','ఆగడం','ఆవడ','ఆమడ'],wb:['టమాట','టపాకాయ','టపటప','టకటక']},
+ odd:[['టపటప','టకటక','టపటప','టపటప','టకటక'],['వంట','వంట','పంట','వంట','పంట'],['ఆట','ఊట','ఆట','ఆట','ఊట'],['అటక','అటక','అచట','అటక','అచట']],
+ sent:['వడల వంట','కంద పంట','ఆట ఆడటం అవసరం','మనం ఆట ఆడగలం','పిల్లలు గోళీల ఆట ఆడుతున్నారు','పిల్లలు చదరంగం ఆట ఆడుతున్నారు'],
+ tongue:['బాలలు ఆడే ఆట','భలే భలే బంతాట'],
+ extra:[{type:'quiz',t:'ఏ కూరగాయ?',qs:[['🍅','వండకుండా తినగలిగే కూరగాయ ఏది?','టమాట',['టమాట','వంకాయ','కాకరకాయ']],['🔔','దీని పేరు ఏమిటి?','గంట',['గంట','మంట','పంట']],['🤸','పిల్లలు ఆడేది ఏమిటి?','ఆట',['ఆట','పాట','వంట']]]}]},
+
+{n:10,t:'జడ – దండ',lt:'జ, ద',e:'💐',c:'#ff8a3d',
+ pics:[['👧','జడ','జ','డ'],['💐','దండ','దం','డ'],['💧','జలం','జ','లం'],['🙏','దండం','దం','డం'],['🦷','దంతం','దం','తం'],['🐘','గజం','గ','జం'],['👥','జనం','జ','నం']],
+ letters:['జ','ద'],
+ story:{text:'మహిత, జలజ అక్కాచెల్లెళ్ళు. ఒకరోజు వాళ్ళ అమ్మ ఊరెళ్ళింది. మహిత వాళ్ళ చెల్లి జలజకు తానే జడ వేసింది. అక్క వేసిన జడను అద్దంలో చూసుకొని జలజ చాలా సంతోషపడింది. మహిత వాళ్ళ తోటలో పూసిన జాజిపూలతో దండ అల్లి జలజ జడలో పెట్టింది.',
+  qs:[['👭','మహిత, జలజ ఎవరు?','అక్కాచెల్లెళ్ళు',['అక్కాచెల్లెళ్ళు','అన్నదమ్ములు','స్నేహితులు']],['🪞','అద్దంలో చూసుకున్నది ఎవరు?','జలజ',['జలజ','వనజ','మహిత']],['🌼','జలజ జడలో మహిత ఏ పూలు పెట్టింది?','జాజి పూలు',['జాజి పూలు','మల్లెపూలు','చామంతి పూలు']],['👩','ఆ రోజు ఎవరు ఊరెళ్ళారు?','అమ్మ',['అమ్మ','నాన్న','అక్క']]]},
+ sort:{a:'జ',b:'ద',wa:['జడ','జత','జలజ','జలగ','జలం','జనం','జగం','జపం'],wb:['దయ','దవడ','దంతం','దవనం','దండ','దండం']},
+ odd:[['జలజ','జలజ','జలగ','జలజ','జలగ'],['దయ','దవడ','దయ','దయ','దవడ'],['జపం','జనం','జపం','జపం','జనం']],
+ sent:['ఈ దండ లత దండ','ఈ జడగంట వనజ జడగంట','వనజ బొమ్మకు జడ వేస్తుంది','సమత మెడలో ముత్యాల దండ'],
+ tongue:['దండను చేద్దాం','దేవుడికి వేద్దాం'],
+ extra:[{type:'tf',t:'దండ – అవునా? కాదా?',qs:[['దండ చేయడానికి సూది, దారం కావాలి.',1],['దండను పెన్సిళ్ళతో గుచ్చుతాం.',0],['"జలజ" ను ఎటునుంచి చదివినా ఒకేలా ఉంటుంది.',1],['"జలగ" ను ఎటునుంచి చదివినా ఒకేలా ఉంటుంది.',0],['పూల దండను దేవుడికి వేస్తాం.',1]]}]},
+
+{n:11,t:'ఇల్లు – ఈగ',lt:'ఇ, ఈ',e:'🏠',c:'#2fa36b',
+ pics:[['🏠','ఇల్లు','ఇ','ల్లు'],['🧱','ఇటుక','ఇ','టు','క'],['🪰','ఈగ','ఈ','గ'],['🏊','ఈత','ఈ','త'],['🪶','ఈక','ఈ','క'],['🏖️','ఇసుక','ఇ','సు','క']],
+ letters:['ఇ','ఈ'],
+ sort:{a:'ఇ',b:'ఈ',wa:['ఇల్లు','ఇటుక','ఇడ్లీ','ఇక','ఇల','ఇంత','ఇచట','ఇవతల'],wb:['ఈగ','ఈల','ఈక','ఈత','ఈదర','ఈదడం','ఈగతల']},
+ odd:[['ఈల','ఇల','ఈల','ఈల','ఇల'],['ఈగ','ఈత','ఈగ','ఈగ','ఈత'],['ఈక','ఇక','ఈక','ఈక','ఇక']],
+ sent:['ఈ ఈల కమల ఈల','ఈ గంప రమ గంప','ఈ దండ వసంత దండ','ఈ పంట కంద పంట','రవి ఇటుకలను తయారు చేస్తున్నాడు','ఈ ఈక నెమలి ఈక'],
+ tongue:['ఇంటికి మూలం ఇటుక','గోడలో ఉండే ఇటుక'],
+ extra:[{type:'tf',t:'శుభ్రత – అవునా? కాదా?',qs:[['ఇల్లు కట్టడానికి ఇటుకలు వాడతారు.',1],['ఆహారం మీద ఈగలు వాలకుండా మూత పెట్టాలి.',1],['ఈగలు వాలిన ఆహారం తినవచ్చు.',0],['ఇంటి దగ్గర మురుగునీరు నిలవ ఉంచాలి.',0],['ఈల ఊదితే శబ్దం వస్తుంది.',1]]}]},
+
+{n:12,t:'ఎలుకమ్మ',lt:'ఎ, ఏ, ఐ',e:'🐘',c:'#8a4fd8',
+ pics:[['🐭','ఎలుక','ఎ','లు','క'],['🐻','ఎలుగుబంటు','ఎ','లు','గు','బం','టు'],['🐂','ఎద్దు','ఎ','ద్దు'],['🐘','ఏనుగు','ఏ','ను','గు'],['🏞️','ఏరు','ఏ','రు'],['✋','ఐదు','ఐ','దు'],['🍦','ఐసు','ఐ','సు'],['☀️','ఎండ','ఎం','డ']],
+ letters:['ఎ','ఏ','ఐ'],
+ story:{text:'ఒక అడవిలో ఎలుక, ఏనుగు ఎప్పుడూ పోట్లాడుకుంటూ ఉండేవి. ఎలుక ఏనుగుతో స్నేహం చేయాలనుకుంది. కానీ ఏనుగు లెక్క చేయలేదు. ఒకనాడు వేటగాడి వలలో ఏనుగు చిక్కుకొని భయంతో ఏడుస్తూ ఉన్నది. అంతలో ఎలుక అటువైపుగా వచ్చి దానిని చూసింది. వలను కొరికి ఏనుగును అపాయం నుండి కాపాడింది. అప్పటి నుండి ఎలుక, ఏనుగు స్నేహంతో మెలిగాయి.',
+  qs:[['🌳','కథలో ఉన్న జంతువులు ఏవి?','ఎలుక, ఏనుగు',['ఎలుక, ఏనుగు','సింహం, ఎలుక','పులి, ఎలుక']],['🤝','ఏనుగుతో ఎవరు స్నేహం చేయాలనుకున్నారు?','ఎలుక',['ఎలుక','జింక','ఉడత']],['🕸️','ఏనుగు దేనిలో చిక్కుకుంది?','వేటగాడి వలలో',['వేటగాడి వలలో','గుంతలో','నదిలో']],['🐭','ఎలుక ఏనుగును ఎలా కాపాడింది?','వలను కొరికి',['వలను కొరికి','అరిచి','పరిగెత్తి']],['💞','చివరికి ఎలుక, ఏనుగు ఎలా మెలిగాయి?','స్నేహంతో',['స్నేహంతో','పోట్లాడుతూ','అసూయతో']]]},
+ odd:[['ఎడమ','ఎండ','ఎడమ','ఎడమ','ఎండ'],['ఏతం','ఏకం','ఏతం','ఏతం','ఏకం'],['ఎర','ఏల','ఎర','ఎర','ఏల']],
+ sent:['ఎలుక వలను కొరుకుతుంది','ఏనుగు నీళ్ళు తాగుతుంది','మన చేతివేళ్ళు ఐదు'],
+ tongue:['ఏనుగు ఏనుగు నల్లన','ఏనుగు దంతం తెల్లన'],
+ extra:[{type:'pick',t:'"ఐ" బొమ్మలు',h:'"ఐ" అక్షరంతో మొదలయ్యే బొమ్మలనే నొక్కండి',good:[['✋','ఐదు'],['🍦','ఐసు'],['🐘','ఐరావతం']],bad:[['🏞️','ఏరు'],['🐻','ఎలుగుబంటు'],['🐭','ఎలుక'],['🐂','ఎద్దు']]}]},
+
+{n:13,t:'అమ్మ ఒడి',lt:'ఒ, ఓ, ఔ',e:'🚢',c:'#d6246e',
+ pics:[['🐪','ఒంటె','ఒం','టె'],['🚢','ఓడ','ఓ','డ'],['💊','ఔషధం','ఔ','ష','ధం'],['1️⃣','ఒకటి','ఒ','క','టి'],['🗳️','ఓటు','ఓ','టు'],['🧨','ఔటు','ఔ','టు'],['🗡️','ఒర','ఒ','ర'],['🍚','ఓదనం','ఓ','ద','నం']],
+ letters:['ఒ','ఓ','ఔ'],
+ sort:{a:'ఒ',b:'ఓ',wa:['ఒక','ఒర','ఒంటె','ఒకటి','ఒడి'],wb:['ఓడ','ఓనం','ఓదనం','ఓటు','ఓరిమి']},
+ odd:[['ఒక','ఔర','ఒక','ఒక','ఔర'],['ఓడ','ఒడి','ఓడ','ఓడ','ఒడి'],['ఔన','ఔన','ఔట','ఔన','ఔట']],
+ sent:['ఓంకార్ ఒంటె మీద కూర్చున్నాడు','సముద్రంలో ఓడ ఉంది','లత ఔటు కాలుస్తుంది'],
+ tongue:['ఓడలోన సిపాయి','సిపాయి ఒడిలోన పాపాయి'],
+ extra:[{type:'tf',t:'టపాసులు – జాగ్రత్తలు',qs:[['టపాసులు పెద్దవాళ్ళ సమక్షంలోనే కాల్చాలి.',1],['టపాసులను చేతిలో పట్టుకొని కాల్చాలి.',0],['టపాసులు కాల్చేటప్పుడు దగ్గర నీళ్ళ బకెట్ ఉంచాలి.',1],['ఔటు పేలకపోతే దగ్గరకు వెళ్ళి చూడాలి.',0]]}]},
+
+{n:14,t:'మేఘం – ఛత్రం',lt:'ఋ, ఖ, ఘ, ఛ, ఝ',e:'☂️',c:'#1b8fc6',
+ pics:[['🧘','ఋషి','ఋ','షి'],['🌴','ఖర్జూరం','ఖ','ర్జూ','రం'],['🏺','ఘటం','ఘ','టం'],['☂️','ఛత్రం','ఛ','త్రం'],['🐟','ఝషం','ఝ','షం'],['🐦','ఖగం','ఖ','గం'],['💅','నఖం','న','ఖం'],['☁️','మేఘం','మే','ఘం']],
+ letters:['ఋ','ఖ','ఘ','ఛ','ఝ'],
+ story:{text:'ఒక అడవిలో అనేక రకాల జంతువులు నివాసం ఉండేవి. అడవికి రాజు సింహం. ఒకరోజు సింహం అడవిలో ఉన్న అన్ని జంతువులను ఝరి దగ్గర సమావేశపరచింది. ఆ అడవికి వచ్చిన కొత్త జంతువులను పరిచయం చేసుకోమంది. ముందుగా గాడిద పరిచయం చేసుకుంటూ నా పేరు ఖరం అని చెప్పింది. తరువాత ఎలుగుబంటి నా పేరు ఋక్షం అని చెప్పింది. ఝరిలోని చేప ఎగురుతూ నా పేరు ఝషం అని, తాబేలు నా పేరు కమఠం అని చెప్పింది. అక్కడే ఉన్న పక్షి నన్ను ఖగం అంటారు అని చెప్పింది. ఇంతలో ఆకాశంలో మేఘాలు కమ్ముకోవటంతో అన్ని జంతువులు తిరిగి తమ నివాసాలకు ఛత్రం వేసుకొని వెళ్ళిపోయాయి.',
+  qs:[['🦁','అడవికి రాజు ఎవరు?','సింహం',['సింహం','ఏనుగు','పులి']],['🐟','చేప తనను ఏమని పరిచయం చేసుకుంది?','ఝషం',['ఝషం','ఝరి','ఋక్షం']],['🐢','కమఠం అని దేనికి పేరు?','తాబేలు',['తాబేలు','పక్షి','గాడిద']],['🐻','ఎలుగుబంటి పేరు ఏమిటి?','ఋక్షం',['ఋక్షం','ఖరం','ఖగం']],['☂️','మేఘాలు కమ్మినప్పుడు జంతువులు ఏమి వేసుకున్నాయి?','ఛత్రం',['ఛత్రం','దండ','టోపీ']]]},
+ match:[['🫏 ఖరం','గాడిద'],['🐻 ఋక్షం','ఎలుగు'],['🐢 కమఠం','తాబేలు'],['🏞️ ఝరి','ఏరు'],['💅 నఖం','గోరు'],['🐟 ఝషం','చేప'],['🐦 ఖగం','పక్షి']],
+ odd:[['ఖగం','ఖరం','ఖగం','ఖగం','ఖరం'],['ఘటం','ఘటం','ఘనం','ఘటం','ఘనం'],['నఖం','నఖం','నఖం','ముఖం','ముఖం']],
+ sent:['నఖం అంటే గోరు','ఝరిలో ఝషం ఉంది','ఋక్షం అంటే ఎలుగు'],
+ tongue:['మేఘం మెరిసెను','ఛత్రం విరిసెను']},
+
+{n:15,t:'పాఠశాల పండుగ',lt:'ఠ, ఢ, ణ, థ, ధ',e:'🥁',c:'#c9762b',
+ pics:[['🐢','కమఠం','క','మ','ఠం'],['🥁','ఢంకా','ఢం','కా'],['🪕','వీణ','వీ','ణ'],['💰','ధనం','ధ','నం'],['📿','కంఠహారం','కం','ఠ','హా','రం'],['📖','కథ','క','థ'],['🏹','బాణం','బా','ణం']],
+ letters:['ఠ','ఢ','ణ','థ','ధ'],
+ sort:{a:'థ',b:'ధ',wa:['కథ','పథం','రథం','పథకం','మథనం'],wb:['గంధం','బంధం','అధరం','అధమం','ధనం']},
+ odd:[['పథం','రథం','పథం','పథం','రథం'],['కణం','రణం','కణం','కణం','రణం'],['గంధం','గంధం','బంధం','గంధం','బంధం']],
+ sent:['వేద కంఠహారం అందంగా ఉంది','చక్రధర్ ఢంకా మోగిస్తున్నాడు','సీత ఒడ్డాణం పెట్టుకుంది'],
+ tongue:['రథం రథం రథం','ఊరేగింది రథం'],
+ extra:[{type:'quiz',t:'ఏ అక్షరం? (ఢ/ధ/డ)',qs:[['🥁','"ఢంకా" ఏ అక్షరంతో మొదలవుతుంది?','ఢ',['ఢ','ధ','డ']],['💰','"ధనం" ఏ అక్షరంతో మొదలవుతుంది?','ధ',['ధ','ఢ','ద']],['🪕','"వీణ" లో రెండో అక్షరం ఏది?','ణ',['ణ','న','ళ']],['📖','"కథ" లో రెండో అక్షరం ఏది?','థ',['థ','త','ధ']],['🐢','"కమఠం" లో చివరి అక్షరం ఏది?','ఠం',['ఠం','టం','తం']]]}]},
+
+{n:16,t:'శుభదాయిని',lt:'ఫ, భ, శ, ష, హ, ళ, క్ష',e:'🏺',c:'#b03a8a',
+ pics:[['🐚','శంఖం','శం','ఖం'],['🍇','ద్రాక్ష','ద్రా','క్ష'],['🦢','హంస','హం','స'],['👥','సభ','స','భ'],['💊','ఔషధం','ఔ','ష','ధం'],['🐐','మేక','మే','క'],['🔒','తాళం','తా','ళం'],['🥭','మామిడిఫలం','మా','మి','డి','ఫ','లం']],
+ letters:['ఫ','భ','శ','ష','హ','ళ','క్ష'],
+ story:{text:'ఒకరోజు కోతి, ఒంటె, సింహం పిల్లలు అడవిలో తప్పిపోయి దగ్గరలోని ఊళ్ళోకి చేరుకున్నాయి. వాటికి ఆ ఊరి చివరన ఒక పెద్ద భవనం కనిపించింది. ఆ భవనానికి తాళం వేసి ఉంది. ఒంటె, సింహం పిల్లలతో కోతి పిల్ల మనం భవనం లోపలికి వెళ్దామా అంది. కానీ తాళం చెవి లేదు, వెతుకుదాం పదండి అని వెతకడం ప్రారంభించాయి. వెతకగా వెతకగా సింహం పిల్లకు ధనుస్సు, ఒంటె పిల్లకు తాళం చెవి దొరికాయి. తాళం చెవితో తాళం తీసి భవనంలోకి వెళ్ళాయి. భవనం అంతా తిరిగి చివరకు అడవికి తిరిగి వెళ్ళాయి.',
+  qs:[['🏛️','ఊరి చివరన ఏమి కనిపించింది?','భవనం',['భవనం','బస్సు','గుహ']],['🔑','తాళం చెవి ఎవరికి దొరికింది?','ఒంటె పిల్ల',['ఒంటె పిల్ల','కోతి పిల్ల','సింహం పిల్ల']],['🏹','సింహం పిల్లకు ఏమి దొరికింది?','ధనుస్సు',['ధనుస్సు','పండు','తాళం చెవి']],['🐒','లోపలికి వెళ్దామా అన్నది ఎవరు?','కోతి పిల్ల',['కోతి పిల్ల','ఒంటె పిల్ల','సింహం పిల్ల']]]},
+ sort:{a:'శ',b:'ష',wa:['శరం','శంఖం','శకటం','శతకం','శుభం','కలశం'],wb:['ఉష','ఝషం','ఔషధం','షడంగం','మేషం','పౌరుషం']},
+ odd:[['శంఖం','శంఖం','శకటం','శంఖం','శకటం'],['హంస','హలం','హంస','హంస','హలం'],['లక్ష','రక్ష','లక్ష','లక్ష','రక్ష']],
+ sent:['మేషం అంటే మేక','మోక్ష తలుపుకు తాళం వేస్తున్నది','మామిడిఫలం తియ్యన'],
+ tongue:['ఇంద్రధనస్సు అందం','నా మనసుకు ఆనందం']},
+
+{n:17,t:'గలగల మాటలు',lt:'అక్షరమాల',e:'🌧️',c:'#2b7fb8',
+ letters:[],
+ sent:['మనం చకచక నడవగలం','మనం కరకర నమలగలం','మనం గబగబ చదవగలం','గణగణ గంట','ఆలయ రథం','ఊయల ఊగడం'],
+ tongue:['జలజల పారే ఏరు','జరజర పాకే పాము'],
+ extra:[
+ {type:'alpha',t:'అక్షరమాల ఖాళీలు'},
+ {type:'sort',t:'అచ్చా? హల్లా?',a:'అచ్చులు',b:'హల్లులు',wa:['అ','ఆ','ఇ','ఈ','ఉ','ఊ','ఎ','ఏ','ఐ','ఒ','ఓ','ఔ'],wb:['క','గ','చ','జ','ట','డ','త','ద','న','ప','మ','య','ర','ల','వ','స']},
+ {type:'aorder',t:'అక్షరమాల క్రమంలో పెట్టు',sets:[['అరక','ఆట','ఈల','ఉడత','ఊడ'],['ఓడ','కడవ','గడప','చలం','జలజ'],['తల','దండ','నగ','పలక','బలపం'],['రంపం','వనజ','శనగ','సంత','హలం']]},
+ {type:'match',t:'జత పదాలు',h:'మొదటి పదాన్ని నొక్కి, దాని జత పదాన్ని నొక్కండి',rand:6,pairs:[['సరళ','పలక'],['వనజ','జడ'],['కంద','పంట'],['పనస','రసం'],['మర','పడవ'],['గణగణ','గంట'],['ఉమ','ఉంగరం'],['మడత','మంచం'],['అలల','వరద'],['కడవల','జత']]},
+ {type:'quiz',t:'జంట పదం ఏది?',qs:[['⚡','మెరుపులు ___ మెరుస్తాయి','తళతళ',['తళతళ','కలకల','చకచక']],['🏞️','___ పారే ఏరు','జలజల',['జలజల','జరజర','గబగబ']],['🐍','___ పాకే పాము','జరజర',['జరజర','జలజల','కిలకిల']],['🔔','___ గంట','గణగణ',['గణగణ','టకటక','దబదబ']],['😄','పిల్లలు ___ నవ్వారు','పకపక',['పకపక','చరచర','దడదడ']],['🥕','క్యారెట్‌ను ___ నమిలాం','కరకర',['కరకర','వలవల','గలగల']]]}]},
+
+{n:18,t:'గుణింతాలం',lt:'గుణింతపు గుర్తులు',e:'🦜',c:'#5a6ad6',
+ pics:[['🪷','తామర','తా','మ','ర'],['🦗','మిడత','మి','డ','త'],['🐜','చీమ','చీ','మ'],['🏺','కుండ','కుం','డ'],['🐮','దూడ','దూ','డ'],['🏡','గృహం','గృ','హం'],['🍌','గెల','గె','ల'],['🐟','చేప','చే','ప'],['💵','పైకం','పై','కం'],['🏰','కోట','కో','ట'],['⛵','నౌక','నౌ','క']],
+ letters:[],
+ story:{text:'ఒక అందమైన తోటలోకి చిలుకలు గుంపుగా వాలాయి. తోటలోని తీయని జామ, మామిడి, సపోటా కాయలు తింటూ తోటంతా తిరిగాయి. తోటమాలి చూసి వాటిని తరమడంతో కోలాహలంగా అరచుకుంటూ ఒకేసారి ఆకాశంలోకి ఎగిరిపోయాయి. ఆకాశంలో అందమైన గుంపుగా ఎగిరే చిలుకల కౌశలాన్ని చూసి తోటమాలి ఔరా! అని అనుకుంటూ ఇంటికి చేరాడు.',
+  qs:[['🦜','చిలుకలు ఎక్కడ వాలాయి?','తోటలో',['తోటలో','బడిలో','మైదానంలో']],['🍎','తోటలో లేని పండ్లు ఏవి?','దానిమ్మ, ఆపిల్',['దానిమ్మ, ఆపిల్','జామ, మామిడి','సపోటా, జామ']],['👨‍🌾','చిలుకలను తరిమింది ఎవరు?','తోటమాలి',['తోటమాలి','బాటసారి','పిల్లవాడు']],['😮','చిలుకలను చూసి తోటమాలి ఏమన్నాడు?','ఔరా!',['ఔరా!','అయ్యో!','చీ!']]]},
+ tongue:['నీటిలో ఈదేను చేప','నేలపై పరిచేను చాప'],
+ extra:[{type:'quiz',t:'ఏ గుర్తు?',qs:[['🪷','"తా" లో ఉన్న గుర్తు ఏది?','దీర్ఘం',['దీర్ఘం','గుడి','కొమ్ము']],['🦗','"మి" లో ఉన్న గుర్తు ఏది?','గుడి',['గుడి','గుడిదీర్ఘం','ఎత్వం']],['🐜','"చీ" లో ఉన్న గుర్తు ఏది?','గుడిదీర్ఘం',['గుడిదీర్ఘం','గుడి','దీర్ఘం']],['🏺','"కుం" లో ఉన్న గుర్తు ఏది?','కొమ్ము',['కొమ్ము','కొమ్ముదీర్ఘం','ఒత్వం']],['🐮','"దూ" లో ఉన్న గుర్తు ఏది?','కొమ్ముదీర్ఘం',['కొమ్ముదీర్ఘం','కొమ్ము','దీర్ఘం']],['🏡','"గృ" లో ఉన్న గుర్తు ఏది?','ఋత్వం',['ఋత్వం','కొమ్ము','గుడి']],['🍌','"గె" లో ఉన్న గుర్తు ఏది?','ఎత్వం',['ఎత్వం','ఏత్వం','ఐత్వం']],['🐟','"చే" లో ఉన్న గుర్తు ఏది?','ఏత్వం',['ఏత్వం','ఎత్వం','ఓత్వం']],['💵','"పై" లో ఉన్న గుర్తు ఏది?','ఐత్వం',['ఐత్వం','ఏత్వం','ఔత్వం']],['🏰','"కో" లో ఉన్న గుర్తు ఏది?','ఓత్వం',['ఓత్వం','ఒత్వం','ఔత్వం']],['⛵','"నౌ" లో ఉన్న గుర్తు ఏది?','ఔత్వం',['ఔత్వం','ఓత్వం','ఐత్వం']]]},
+ {type:'tf',t:'గుర్తు సరైనదా?',qs:[['"తాత" లో దీర్ఘం గుర్తు ఉంది.',1],['"కాయ" లో గుడి గుర్తు ఉంది.',0],['"మామ" లో దీర్ఘం గుర్తు ఉంది.',1],['"చీమ" లో కొమ్ము గుర్తు ఉంది.',0],['"కోట" లో ఓత్వం గుర్తు ఉంది.',1],['"గెల" లో ఏత్వం గుర్తు ఉంది.',0]]}]}
+];
+
+/* word highlighting for target letters */
+function hasT(w,tl){return tl.some(t=>w.includes(t))}
+
+/* ---------------- GAMES ---------------- */
+const G={};
+G.read=(s,g,done)=>{
+ app.innerHTML=inst('పాట వినండి. ప్రతి పాదం పక్కన ▶ నొక్కండి, లేదా ఒక్కో పదాన్ని నొక్కండి.')+
+ `<div class="center" style="margin-bottom:10px"><button class="bigbtn" id="pall">▶ పాట మొత్తం వినండి</button><button class="bigbtn o" id="pstop">⏹ ఆపు</button></div>
+ <div class="song">${s.lines.map((l,i)=>`<div class="line" id="ln${i}"><button class="pb" data-l="${i}">▶</button><span>${l.split(' ').map(w=>`<span class="w ${s.tl.length&&hasT(w,s.tl)?'hl':''}">${esc(w)}</span>`).join(' ')}</span></div>`).join('')}</div>
+ ${s.tl.length?`<p class="note">రంగులో ఉన్న పదాలలో ఈ పాఠపు అక్షరాలు (${esc(s.lt)}) ఉన్నాయి.</p>`:''}
+ ${teVoice||!('speechSynthesis' in window)?'':'<p class="note">గమనిక: మీ పరికరంలో తెలుగు స్వరం లేకపోతే చదివి వినిపించడం పని చేయకపోవచ్చు. ఉపాధ్యాయుడు పాడి వినిపించవచ్చు.</p>'}
+ <div class="center" style="margin-top:14px"><button class="bigbtn p" id="rdone">✔ పాట పాడాను</button></div>`;
+ const mark=i=>{app.querySelectorAll('.line').forEach(x=>x.classList.remove('on'));if(i>=0){const el=document.getElementById('ln'+i);el&&el.classList.add('on')}};
+ app.querySelectorAll('.pb').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;mark(i);speak(s.lines[i],()=>mark(-1))});
+ app.querySelectorAll('.w').forEach(w=>w.onclick=()=>speak(w.textContent));
+ let playing=false;
+ pall.onclick=()=>{playing=true;let i=0;const nxt=()=>{if(!playing||cur.view!=='game')return;if(i>=s.lines.length){mark(-1);playing=false;return}mark(i);document.getElementById('ln'+i).scrollIntoView({block:'center',behavior:'smooth'});speak(s.lines[i],()=>{i++;timers.push(setTimeout(nxt,250))})};nxt()};
+ pstop.onclick=()=>{playing=false;stopSpeak();mark(-1)};
+ rdone.onclick=()=>{playing=false;stopSpeak();done(1,1)}};
+
+G.order=(s,g,done)=>{
+ let items=g.items;
+ if(!items){const L=s.lines;if(L.length<=8)items=L.slice();else{const st=Math.random()*(L.length-6+1)|0;items=L.slice(st,st+6)}}
+ // remove duplicates in order keeping sequence (tiles must be unique text)
+ const seq=items.map((t,i)=>({t,i}));let pos=0,miss=0;
+ app.innerHTML=inst(g.h||'సరైన వరుసలో నొక్కండి')+`<div class="bar"><span class="pill">✅ ${'<b id="oc">0</b>'} / ${seq.length}</span><span class="pill">❌ <b id="om">0</b></span></div><div class="slots">${seq.map((x,i)=>`<div class="slot" id="sl${i}"><b>${i+1}.</b><span></span></div>`).join('')}</div><div class="tiles" id="pool">${shuf(seq).map(x=>`<button class="tile" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div>`;
+ app.querySelectorAll('#pool .tile').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;
+  if(seq[i].t===seq[pos].t){tone(true);speak(seq[pos].t);const sl=document.getElementById('sl'+pos);sl.classList.add('f');sl.querySelector('span').textContent=seq[pos].t;b.classList.add('gone');pos++;oc.textContent=pos;if(pos===seq.length)timers.push(setTimeout(()=>done(Math.max(0,seq.length-miss),seq.length),1300))}
+  else{tone(false);miss++;om.textContent=miss;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}})};
+
+function runQuiz(qs,done,render){
+ let k=0,score=0;
+ const show=()=>{if(k>=qs.length)return done(score,qs.length);const q=qs[k];let tried=false;
+  app.innerHTML=`<div class="bar"><span class="pill">ప్రశ్న ${k+1} / ${qs.length}</span><span class="pill">⭐ ${score}</span></div>`+render(q)+`<div class="opts">${shuf(q.opts).map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>`;
+  speak(q.say);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.disabled)return;
+   if(b.textContent===q.ans){tone(true);b.classList.add('ok');if(!tried)score++;app.querySelectorAll('.opt').forEach(x=>x.disabled=true);speak(q.after||q.ans);k++;timers.push(setTimeout(show,1500))}
+   else{tone(false);tried=true;b.classList.add('bad');b.disabled=true}})};
+ show()}
+
+G.quiz=(s,g,done)=>{
+ let qs;
+ if(g.gen==='gun'){const C=['క','గ','మ','ద','న','ప','బ','ల','వ','స'];const V=[['ఆ','దీర్ఘం','ా'],['ఇ','గుడి','ి'],['ఈ','గుడిదీర్ఘం','ీ'],['ఉ','కొమ్ము','ు'],['ఊ','కొమ్ముదీర్ఘం','ూ'],['ఎ','ఎత్వం','ె'],['ఏ','ఏత్వం','ే'],['ఐ','ఐత్వం','ై'],['ఒ','ఒత్వం','ొ'],['ఓ','ఓత్వం','ో'],['ఔ','ఔత్వం','ౌ']];
+  qs=shuf(V).slice(0,8).map(v=>{const c=C[Math.random()*C.length|0];const ans=c+v[2];const others=shuf(V.filter(x=>x!==v)).slice(0,2).map(x=>c+x[2]);return{e:'🔤',q:`${c} + ${v[0]} (${v[1]}) = ?`,ans,opts:[ans,...others],say:`${c} కు ${v[1]} ఇస్తే`}})}
+ else qs=g.qs.map(q=>({e:q[0],q:q[1],ans:q[2],opts:q[3],say:q[1]}));
+ runQuiz(shuf(qs),done,q=>`<div class="qcard"><div class="qe">${q.e}</div><div class="qt">${esc(q.q)}</div></div>`)};
+
+G.fill=(s,g,done)=>{
+ const words=[...new Set(s.lines.join(' ').replace(/[!?.…,]/g,'').split(/\s+/).filter(w=>w.length>1))];
+ const cand=shuf(s.lines.map((l,i)=>i)).slice(0,Math.min(8,s.lines.length));
+ const qs=cand.map(i=>{const l=s.lines[i];const ws=l.split(' ');let idx=0,best=-1;ws.forEach((w,x)=>{const c=w.replace(/[!?.…,]/g,'');if(c.length>=best&&c!=='మాకిష్టం'&&c!=='ఒకటే'){best=c.length;idx=x}});
+  const ans=ws[idx].replace(/[!?.…,]/g,'');const shown=ws.map((w,x)=>x===idx?'_____':w).join(' ');
+  const others=shuf(words.filter(w=>w!==ans)).slice(0,2);return{q:shown,ans,opts:[ans,...others],say:'ఖాళీలో వచ్చే పదం ఏది?',after:l}});
+ runQuiz(qs,done,q=>`<div class="qcard"><div class="qe">✏️</div><div class="qt">${esc(q.q)}</div></div>`)};
+
+G.tf=(s,g,done)=>{let k=0,score=0;const qs=shuf(g.qs);
+ const show=()=>{if(k>=qs.length)return done(score,qs.length);const q=qs[k];
+  app.innerHTML=inst('వాక్యం విని, సరైనదైతే "అవును", తప్పైతే "కాదు" నొక్కండి')+`<div class="bar"><span class="pill">${k+1} / ${qs.length}</span><span class="pill">⭐ ${score}</span></div><div class="qcard"><div class="qe">🤔</div><div class="qt">${esc(q[0])}</div></div><div class="tfb"><button class="opt" data-v="1">✅ అవును</button><button class="opt" data-v="0">❌ కాదు</button></div>`;
+  speak(q[0]);
+  app.querySelectorAll('.tfb .opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tfb .opt').forEach(x=>x.disabled=true);
+   if(+b.dataset.v===q[1]){tone(true);b.classList.add('ok');score++;speak('సరైనది')}else{tone(false);b.classList.add('bad');app.querySelector(`.tfb .opt[data-v="${q[1]}"]`).classList.add('ok');speak('కాదు')}
+   k++;timers.push(setTimeout(show,1600))})};show()};
+
+G.match=(s,g,done)=>{
+ const pairs=(g.rand?shuf(g.pairs).slice(0,g.rand):g.pairs).map((p,i)=>({a:p[0],b:p[1],i}));
+ let sel=null,got=0,miss=0;const cols=['#ffd6e7','#d6f0ff','#e3ffd6','#fff1c2','#eadcff','#ffe0cc','#d0fff4','#f5d6ff'];
+ app.innerHTML=inst(g.h||'జతపరచండి')+`<div class="bar"><span class="pill">✅ <b id="mc">0</b> / ${pairs.length}</span><span class="pill">❌ <b id="mm">0</b></span></div><div class="mcols"><div class="tiles" style="flex-direction:column">${shuf(pairs).map(p=>`<button class="tile L" data-i="${p.i}">${esc(p.a)}</button>`).join('')}</div><div class="tiles" style="flex-direction:column">${shuf(pairs).map(p=>`<button class="tile R" data-i="${p.i}">${esc(p.b)}</button>`).join('')}</div></div>`;
+ app.querySelectorAll('.L').forEach(b=>b.onclick=()=>{if(b.disabled)return;app.querySelectorAll('.L').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;speak(b.textContent)});
+ app.querySelectorAll('.R').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(!sel){speak(b.textContent);return}
+  if(b.dataset.i===sel.dataset.i){tone(true);const c=cols[got%cols.length];[b,sel].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.style.background=c;x.style.borderColor='#2fa36b'});speak(sel.textContent+' '+b.textContent);sel=null;got++;mc.textContent=got;if(got===pairs.length)timers.push(setTimeout(()=>done(Math.max(0,pairs.length-miss),pairs.length),1300))}
+  else{tone(false);miss++;mm.textContent=miss;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}})};
+
+G.memory=(s,g,done)=>{
+ const pairs=g.rand?shuf(g.pairs).slice(0,g.rand):g.pairs;
+ const cards=shuf(pairs.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}]));let open=[],got=0,flips=0,lock=false;
+ app.innerHTML=inst(g.h||'జంటలను కనుగొనండి')+`<div class="bar"><span class="pill">జంటలు: <b id="mg">0</b> / ${pairs.length}</span><span class="pill">ప్రయత్నాలు: <b id="mf">0</b></span></div><div class="mem">${cards.map((c,k)=>`<button class="mc" data-k="${k}">❓</button>`).join('')}</div>`;
+ app.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('up')||b.classList.contains('done'))return;const c=cards[+b.dataset.k];b.classList.add('up');b.textContent=c.t;speak(c.t);open.push(b);
+  if(open.length===2){flips++;mf.textContent=flips;const[x,y]=open;const cx=cards[+x.dataset.k],cy=cards[+y.dataset.k];
+   if(cx.i===cy.i){tone(true);x.classList.add('done');y.classList.add('done');open=[];got++;mg.textContent=got;if(got===pairs.length)timers.push(setTimeout(()=>done(Math.max(1,Math.round(pairs.length*Math.min(1,(pairs.length+3)/flips))),pairs.length),1200))}
+   else{lock=true;timers.push(setTimeout(()=>{tone(false);[x,y].forEach(z=>{z.classList.remove('up');z.textContent='❓'});open=[];lock=false},1100))}}})};
+
+G.pick=(s,g,done)=>{
+ const all=shuf([...g.good.map(x=>({e:x[0],t:x[1],ok:1})),...g.bad.map(x=>({e:x[0],t:x[1],ok:0}))]);let got=0,miss=0;
+ app.innerHTML=inst(g.h)+`<div class="bar"><span class="pill">✅ <b id="pg">0</b> / ${g.good.length}</span><span class="pill">❌ <b id="pm">0</b></span></div><div class="pick">${all.map((x,k)=>`<button class="pc" data-k="${k}"><span class="e">${x.e}</span>${esc(x.t)}</button>`).join('')}</div>`;
+ app.querySelectorAll('.pc').forEach(b=>b.onclick=()=>{if(b.disabled)return;const x=all[+b.dataset.k];
+  if(x.ok){tone(true);b.classList.add('ok');b.disabled=true;speak(x.t+(g.okSay||''));got++;pg.textContent=got;if(got===g.good.length)timers.push(setTimeout(()=>done(Math.max(0,g.good.length-miss),g.good.length),1300))}
+  else{tone(false);miss++;pm.textContent=miss;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');speak(x.t+(g.badSay||' కాదు'))}})};
+
+function falling(s,g,done,up){
+ const DUR=60,NEED=10;let left=DUR,got=0,miss=0,objs=[],spawnT=0,last=performance.now(),run=true;
+ app.innerHTML=inst(g.h)+`<div class="bar"><span class="pill">⏱ <b id="ft">${DUR}</b></span><span class="pill">✅ <b id="fg">0</b> / ${NEED}</span><span class="pill">❌ <b id="fm">0</b></span></div><div class="arena ${up?'bub':''}" id="ar"></div><div class="center" style="margin-top:10px"><button class="bigbtn o" id="fstop">⏹ ఆట ముగించు</button></div>`;
+ const ar=document.getElementById('ar');
+ const end=()=>{if(!run)return;run=false;done(Math.max(0,Math.min(NEED,got)-Math.floor(miss/2)),NEED)};
+ fstop.onclick=end;
+ timers.push(setInterval(()=>{if(!run)return;left--;ft.textContent=left;if(left<=0)end()},1000));
+ const spawn=()=>{const ok=Math.random()<.55;const pool=ok?g.good:g.bad;const t=pool[Math.random()*pool.length|0];
+  const el=document.createElement('button');el.className='fo';el.textContent=(g.icon?g.icon+' ':'')+t;ar.appendChild(el);
+  const W=ar.clientWidth,H=ar.clientHeight,w=el.offsetWidth,h=el.offsetHeight;const o={el,ok,t,x:Math.random()*Math.max(1,W-w),y:up?H:-h,v:(up?-1:1)*(H/(up?7.5:6.5))*(0.85+Math.random()*.4),dead:false,h,H};
+  el.style.left=o.x+'px';el.style.top=o.y+'px';
+  el.onclick=()=>{if(o.dead||!run)return;if(o.ok){o.dead=true;el.classList.add('ok');tone(true);got++;fg.textContent=got;speak(o.t);setTimeout(()=>el.remove(),400);if(got>=NEED)timers.push(setTimeout(end,600))}else{tone(false);miss++;fm.textContent=miss;el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');speak(o.t+' కాదు')}};
+  objs.push(o)};
+ const loop=now=>{if(!run||cur.view!=='game'){objs.forEach(o=>o.el.remove());return}const dt=Math.min(.05,(now-last)/1000);last=now;spawnT-=dt;if(spawnT<=0){spawn();spawnT=1.05+Math.random()*.5}
+  objs=objs.filter(o=>{if(o.dead)return false;o.y+=o.v*dt;o.el.style.top=o.y+'px';if((up&&o.y<-o.h)||(!up&&o.y>o.H)){o.el.remove();return false}return true});
+  timers.push(requestAnimationFrame(loop))};
+ speak(g.h);timers.push(requestAnimationFrame(loop))}
+G.catch=(s,g,done)=>falling(s,g,done,false);
+G.bubbles=(s,g,done)=>falling(s,g,done,true);
+
+
+/* ---------------- LESSON GAME LIST ---------------- */
+const CONF={'ఆ':['అ'],'అ':['ఆ'],'ఈ':['ఇ'],'ఇ':['ఈ'],'ఎ':['ఏ','ఐ'],'ఏ':['ఎ','ఐ'],'ఐ':['ఎ','ఏ'],'ఒ':['ఓ','ఔ'],'ఓ':['ఒ','ఔ'],'ఔ':['ఓ','ఒ'],'జ':['ఝ','చ'],'ద':['ధ','డ'],'ఢ':['డ','ధ'],'ధ':['ద','ఢ'],'ఖ':['క','గ'],'ఘ':['గ','ఖ'],'ఛ':['చ','జ'],'ఝ':['జ','చ'],'శ':['ష','స'],'ష':['శ','స'],'హ':['మ','స'],'ట':['ఠ','డ'],'ఋ':['ఉ','ఊ'],'క':['ఖ','గ'],'గ':['ఘ','క'],'మ':['న','వ'],'వ':['మ','న'],'న':['మ','వ'],'త':['థ','ద'],'స':['శ','ష']};
+function lessonGames(L){
+ const g=[];
+ if(L.story)g.push({type:'story'});
+ if(L.pics){
+  g.push({type:'quiz',k:'picword',t:'బొమ్మ – పదం',qs:shuf(L.pics).map(p=>[p[0],'ఈ బొమ్మ పేరు ఏమిటి?',p[1],[p[1],...shuf(L.pics.filter(x=>x!==p)).slice(0,2).map(x=>x[1])]]),say:1});
+  if(L.n===18){const S=['ా','ి','ీ','ు','ూ','ె','ే','ై','ొ','ో','ౌ'];
+   g.push({type:'quiz',k:'first',t:'మొదటి గుణింతాక్షరం',qs:L.pics.map(p=>{const a=p[2];const base=[...a][0];const o=shuf(S.map(x=>base+x).filter(x=>x!==a)).slice(0,2);return[p[0],`"${p[1]}" ఏ అక్షరంతో మొదలవుతుంది?`,a,[a,...o]]})});}
+  else g.push({type:'quiz',k:'first',t:'మొదటి అక్షరం',qs:L.pics.map(p=>{const a=[...p[1]][0];let pool=[...(CONF[a]||[]),...L.letters.filter(x=>x!==a),'అ','క','ప','మ','స'].filter(x=>x!==a);pool=[...new Set(pool)].slice(0,4);return[p[0],`"${p[1]}" ఏ అక్షరంతో మొదలవుతుంది?`,a,[a,...shuf(pool).slice(0,2)]]})});
+  g.push({type:'build'});
+ }
+ if(L.sort)g.push({type:'sort',...L.sort});
+ if(L.odd)g.push({type:'quiz',k:'odd',t:'వేరుగా ఉన్నది ఏది?',qs:L.odd.map(o=>['🔍',`${o.slice(0,4).join(',  ')}\nవీటిలో వేరుగా ఉన్నది ఏది?`,o[4],[...new Set(o.slice(0,4))]])});
+ if(L.match)g.push({type:'match',t:'ఒకే అర్థం',h:'ఒకే అర్థం ఉన్న మాటలను జతపరచండి',pairs:L.match});
+ if(L.letters&&L.letters.length)g.push({type:'hunt'});
+ if(L.pics&&L.pics.length>=6)g.push({type:'memory',t:'బొమ్మ – పదం జంటలు',h:'కార్డులు తిప్పి బొమ్మను, దాని పదాన్ని జతగా కనుగొనండి',rand:6,pairs:L.pics.map(p=>[p[0],p[1]])});
+ if(L.sent)g.push({type:'sentence'});
+ if(L.extra)g.push(...L.extra);
+ if(L.tongue)g.push({type:'tongue'});
+ return g;
+}
+
+/* ---------------- NEW GAMES ---------------- */
+G.story=(L,g,done)=>{const S=L.story;
+ app.innerHTML=inst('కథ వినండి. తరువాత ప్రశ్నలకు జవాబులు చెప్పండి.')+`<div class="center" style="margin-bottom:10px"><button class="bigbtn" id="sp">▶ కథ వినండి</button><button class="bigbtn o" id="ss">⏹ ఆపు</button></div><div class="song" style="font-size:20px;line-height:1.9;padding:16px">${S.text.split('. ').map((x,i)=>`<span class="w sline" data-i="${i}">${esc(x)}${/[.!?]$/.test(x)?'':'.'}</span>`).join(' ')}</div><div class="center" style="margin-top:14px"><button class="bigbtn p" id="sq">❓ ప్రశ్నలకు వెళ్దాం</button></div>`;
+ const parts=[...app.querySelectorAll('.sline')];let on=false;
+ const mark=i=>parts.forEach((p,k)=>p.style.background=k===i?'#fff0b3':'');
+ parts.forEach((p,i)=>p.onclick=()=>{mark(i);speak(p.textContent,()=>mark(-1))});
+ sp.onclick=()=>{on=true;let i=0;const nx=()=>{if(!on||cur.view!=='game')return;if(i>=parts.length){mark(-1);return}mark(i);speak(parts[i].textContent,()=>{i++;timers.push(setTimeout(nx,200))})};nx()};
+ ss.onclick=()=>{on=false;stopSpeak();mark(-1)};
+ sq.onclick=()=>{on=false;stopSpeak();G.quiz(L,{qs:S.qs},done)}};
+
+G.build=(L,g,done)=>{const items=shuf(L.pics).slice(0,6);let k=0,score=0;
+ const show=()=>{if(k>=items.length)return done(score,items.length);const p=items[k],syl=p.slice(2);let pos=0,miss=0;
+  const pool=new Set(syl);const others=shuf(L.pics.flatMap(x=>x.slice(2))).filter(x=>!pool.has(x));const extra=[...new Set(others)].slice(0,Math.max(2,4-syl.length));
+  const tiles=shuf([...syl.map((s,i)=>({s,i})),...extra.map(s=>({s,i:-1}))]);
+  app.innerHTML=inst('బొమ్మ చూసి, అక్షరాలను వరుసగా నొక్కి పదం కట్టండి')+`<div class="bar"><span class="pill">${k+1} / ${items.length}</span><span class="pill">⭐ ${score}</span></div><div class="qcard"><div class="qe" style="font-size:72px">${p[0]}</div><div class="tiles" style="margin-top:10px">${syl.map((s,i)=>`<div class="slot" id="bs${i}" style="min-width:58px;justify-content:center;font-size:26px">?</div>`).join('')}</div></div><div class="tiles">${tiles.map((t,j)=>`<button class="tile" style="font-size:26px;min-width:64px" data-j="${j}">${esc(t.s)}</button>`).join('')}</div>`;
+  speak(p[1]);
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(b.classList.contains('gone'))return;const t=tiles[+b.dataset.j];
+   if(t.s===syl[pos]){tone(true);const sl=document.getElementById('bs'+pos);sl.textContent=t.s;sl.classList.add('f');b.classList.add('gone');pos++;
+    if(pos===syl.length){if(!miss)score++;speak(p[1]);k++;timers.push(setTimeout(show,1500))}}
+   else{tone(false);miss++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}})};
+ show()};
+
+G.sort=(L,g,done)=>{const words=shuf([...g.wa.map(w=>({w,s:0})),...g.wb.map(w=>({w,s:1}))]).slice(0,12);let k=0,score=0;
+ const show=()=>{if(k>=words.length)return done(score,words.length);const x=words[k];
+  app.innerHTML=inst(`పదం ఏ బుట్టలోకి వెళ్తుందో నొక్కండి`)+`<div class="bar"><span class="pill">${k+1} / ${words.length}</span><span class="pill">⭐ ${score}</span></div><div class="qcard"><div class="qt" style="font-size:40px;font-weight:700">${esc(x.w)}</div></div><div class="tfb"><button class="opt" data-v="0" style="font-size:22px">🧺<br>${esc(g.a)}</button><button class="opt" data-v="1" style="font-size:22px">🧺<br>${esc(g.b)}</button></div>`;
+  speak(x.w);
+  app.querySelectorAll('.tfb .opt').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tfb .opt').forEach(z=>z.disabled=true);
+   if(+b.dataset.v===x.s){tone(true);b.classList.add('ok');score++}else{tone(false);b.classList.add('bad');app.querySelector(`.tfb .opt[data-v="${x.s}"]`).classList.add('ok')}
+   k++;timers.push(setTimeout(show,1100))})};show()};
+
+G.sentence=(L,g,done)=>{const ss=shuf(L.sent).slice(0,5);let k=0,score=0;
+ const show=()=>{if(k>=ss.length)return done(score,ss.length);const words=ss[k].split(' ');let pos=0,miss=0;
+  if(words.length<2){k++;return show()}
+  let tiles=shuf(words.map((w,i)=>({w,i})));if(tiles.every((t,i)=>t.i===i))tiles=tiles.reverse();
+  app.innerHTML=inst('పదాలను సరైన వరుసలో నొక్కి వాక్యం కట్టండి')+`<div class="bar"><span class="pill">వాక్యం ${k+1} / ${ss.length}</span><span class="pill">⭐ ${score}</span><button class="spk" id="hint" title="వినండి">🔊</button></div><div class="slot" id="sv" style="min-height:64px;font-size:23px;flex-wrap:wrap;margin-bottom:16px"></div><div class="tiles">${tiles.map((t,j)=>`<button class="tile" style="font-size:22px" data-j="${j}">${esc(t.w)}</button>`).join('')}</div>`;
+  hint.onclick=()=>speak(ss[k]);
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(b.classList.contains('gone'))return;const t=tiles[+b.dataset.j];
+   if(t.w===words[pos]){tone(true);const sp=document.createElement('span');sp.textContent=t.w+' ';sv.appendChild(sp);b.classList.add('gone');pos++;
+    if(pos===words.length){sv.classList.add('f');if(miss<2)score++;speak(ss[k]);k++;timers.push(setTimeout(show,1800))}}
+   else{tone(false);miss++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}})};show()};
+
+G.hunt=(L,g,done)=>{const T=L.letters;const pool=['అ','ఇ','ఉ','ఎ','క','గ','చ','డ','త','న','ప','మ','య','ర','ల','వ','స','బ'];
+ const dis=[...new Set(T.flatMap(t=>CONF[t]||[]).filter(x=>!T.includes(x)).concat(shuf(pool.filter(x=>!T.includes(x)))))].slice(0,10);
+ const good=[];T.forEach(t=>{const n=T.length>3?2:3;for(let i=0;i<n;i++)good.push(t)});
+ const cells=shuf([...good.map(x=>({x,ok:1})),...shuf(dis).concat(shuf(dis)).slice(0,Math.max(8,24-good.length)).map(x=>({x,ok:0}))]);let got=0,miss=0;
+ const flowers=['🌸','🌼','🌺','🌻','🌷'];
+ app.innerHTML=inst(`పువ్వులలో "${T.join(', ')}" అక్షరాలను వెతికి నొక్కండి`)+`<div class="bar"><span class="pill">✅ <b id="hg">0</b> / ${good.length}</span><span class="pill">❌ <b id="hm">0</b></span></div><div class="pick" style="grid-template-columns:repeat(auto-fill,minmax(72px,1fr))">${cells.map((c,j)=>`<button class="pc" data-j="${j}" style="border-radius:50%;aspect-ratio:1;font-size:30px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:16px">${flowers[j%5]}</span>${esc(c.x)}</button>`).join('')}</div>`;
+ speak(`${T.join(', ')} అక్షరాలను వెతకండి`);
+ app.querySelectorAll('.pc').forEach(b=>b.onclick=()=>{if(b.disabled)return;const c=cells[+b.dataset.j];
+  if(c.ok){tone(true);b.classList.add('ok');b.disabled=true;speak(c.x);got++;hg.textContent=got;if(got===good.length)timers.push(setTimeout(()=>done(Math.max(0,good.length-miss),good.length),1200))}
+  else{tone(false);miss++;hm.textContent=miss;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');speak(c.x+' కాదు')}})};
+
+G.tongue=(L,g,done)=>{let cnt=0;
+ app.innerHTML=inst('గబగబ పలకండి! ముందు నెమ్మదిగా, తరువాత వేగంగా పలకండి.')+`<div class="qcard" style="padding:24px 10px"><div class="qe">👅</div>${L.tongue.map(t=>`<div class="qt" style="font-size:28px;font-weight:700">${esc(t)}</div>`).join('')}</div><div class="center"><button class="bigbtn" id="slow">🐢 నెమ్మదిగా విను</button><button class="bigbtn o" id="fast">🐇 వేగంగా విను</button></div><div class="center" style="margin-top:16px;font-size:20px">నేను పలికాను: <b id="tc">0</b> / 3 సార్లు</div><div class="center" style="margin-top:8px"><button class="bigbtn p" id="said" style="font-size:24px">🗣️ పలికాను!</button></div>`;
+ const say=r=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(L.tongue.join(' , '));u.lang='te-IN';if(teVoice)u.voice=teVoice;u.rate=r;speechSynthesis.speak(u)};
+ slow.onclick=()=>say(.6);fast.onclick=()=>say(1.25);
+ said.onclick=()=>{cnt++;tc.textContent=cnt;tone(true);if(cnt>=3){said.disabled=true;timers.push(setTimeout(()=>done(1,1),700))}}};
+
+G.alpha=(L,g,done)=>{const V=['అ','ఆ','ఇ','ఈ','ఉ','ఊ','ఋ','ౠ','ఎ','ఏ','ఐ','ఒ','ఓ','ఔ'],C=['క','ఖ','గ','ఘ','ఙ','చ','ఛ','జ','ఝ','ఞ','ట','ఠ','డ','ఢ','ణ','త','థ','ద','ధ','న','ప','ఫ','బ','భ','మ','య','ర','ల','వ','శ','ష','స','హ','ళ','క్ష','ఱ'];
+ const qs=[];for(let i=0;i<8;i++){const A=i<3?V:C;const st=Math.random()*(A.length-4)|0;const seq=A.slice(st,st+4);const m=1+(Math.random()*2|0);const ans=seq[m];
+  const o=shuf(A.filter(x=>!seq.includes(x))).slice(0,2);qs.push(['🔤',seq.map((x,j)=>j===m?'___':x).join('   '),ans,[ans,...o]])}
+ G.quiz(L,{qs},done)};
+
+G.aorder=(L,g,done)=>{const set=g.sets[Math.random()*g.sets.length|0];
+ G.order(L,{items:set,h:'అక్షరమాల క్రమంలో (అ, ఆ, ఇ… క, ఖ, గ…) పదాలను నొక్కండి'},done)};
+
+const GI={read:['🎤','పాట పాడుదాం','పదం/పాదం నొక్కితే వినిపిస్తుంది'],fill:['✏️','ఖాళీ నింపు','తప్పిపోయిన పదం ఏది?'],catch:['🧺','పట్టుకో','పడే పదాలు పట్టు'],bubbles:['🫧','బుడగలు పేల్చు','సరైన బుడగలు పేల్చు'],story:['📖','కథ విందాం','కథ విని ప్రశ్నలకు జవాబులు'],quiz:['❓','ప్రశ్న – జవాబు','సరైన జవాబు ఎంచుకో'],build:['🧩','పదం కట్టు','బొమ్మ చూసి అక్షరాలు కలుపు'],sort:['🧺','బుట్టలో వేయి','పదాన్ని సరైన బుట్టలో వేయి'],match:['🔗','జతపరచు','సరైన జతలు కలుపు'],hunt:['🌸','అక్షరం వెతుకు','పువ్వులలో అక్షరాలు వెతుకు'],memory:['🃏','జ్ఞాపకశక్తి ఆట','కార్డులు తిప్పి జంటలు వెతుకు'],sentence:['📝','వాక్యం కట్టు','పదాలను వరుసలో పెట్టు'],tongue:['👅','గబగబ పలకండి','వేగంగా పలికే ఆట'],tf:['✅','అవునా? కాదా?','సరైనదా తప్పా చెప్పు'],pick:['👆','ఎంచుకో','సరైన బొమ్మలు నొక్కు'],alpha:['🔤','అక్షరమాల ఖాళీలు','తప్పిపోయిన అక్షరం ఏది?'],aorder:['🔢','అక్షర క్రమం','పదాలను అక్షరమాల క్రమంలో పెట్టు'],order:['🔢','వరుసలో పెట్టు','క్రమంలో నొక్కు']};
+const QSUB={picword:'బొమ్మ చూసి సరైన పదం ఎంచుకో',first:'పదం ఏ అక్షరంతో మొదలవుతుంది?',odd:'నాలుగింటిలో వేరుగా ఉన్నది ఏది?'};
+LESSONS.forEach(L=>L.games=lessonGames(L));
+const SETS={s:{name:'🎶 గేయం ఆటలు',obj:i=>SONGS[i]},l:{name:'🎮 పాఠం ఆటలు',obj:i=>LESSONS[i]}};
+const objOf=(si,set)=>SETS[set].obj(si);
+const key=(set,n,j)=>set+n+'-'+j;
+
+let cur={view:'home'};
+backBtn.onclick=()=>{clearTimers();stopSpeak();if(cur.view==='game')openLesson(cur.si);else home()};
+function home(){cur={view:'home'};clearTimers();stopSpeak();backBtn.style.visibility='hidden';ttl.textContent='తెలుగు లోగిలి – 1వ తరగతి ఆటలు';
+ app.innerHTML=`<div class="hero"><img src="${PHOTO}" alt="ఉపాధ్యాయుడు కొల్లి తాతబాబు"><div><div class="ht">తెలుగు లోగిలి – 1వ తరగతి</div><div class="hs">సెమిస్టర్-2 · పాఠాలు 9–18<br>గేయాల ఆటలు + పాఠాల ఆటలు</div></div></div>
+ <div class="grid">${LESSONS.map((L,i)=>{const S=SONGS[i];const tot=S.games.length+L.games.length;const got=S.games.reduce((a,g,j)=>a+(stars[key('s',L.n,j)]||0),0)+L.games.reduce((a,g,j)=>a+(stars[key('l',L.n,j)]||0),0);return `<button class="card" style="background:${L.c}" data-i="${i}"><span class="em">${S.e}</span><span class="no">పాఠం ${L.n}</span><span class="tt">${esc(L.t)}</span><span class="lt">${esc(S.lt)}</span><div style="font-size:13px;margin-top:6px">🎮 ${tot} ఆటలు · ⭐ ${got}/${tot*3}</div></button>`}).join('')}</div>`;
+ app.querySelectorAll('.card').forEach(b=>b.onclick=()=>openLesson(+b.dataset.i));window.scrollTo(0,0)}
+function gName(g){return g.t||GI[g.type][1]}
+function gSub(g){return (g.k&&QSUB[g.k])||GI[g.type][2]}
+function gIcon(g){return g.k==='odd'?'🔍':g.k==='first'?'🔠':g.k==='picword'?'🖼️':GI[g.type][0]}
+function openLesson(si){cur={view:'lesson',si};clearTimers();stopSpeak();const L=LESSONS[si],S=SONGS[si];backBtn.style.visibility='visible';ttl.textContent=`పాఠం ${L.n} – ${L.t}`;
+ const list=(set,o)=>`<h2 class="sec">${SETS[set].name}</h2><div class="glist">${o.games.map((g,j)=>{const st=stars[key(set,o.n,j)]||0;return `<button class="gbtn" data-set="${set}" data-j="${j}"><span class="gi">${gIcon(g)}</span><span>${j+1}. ${esc(gName(g))}<small>${esc(gSub(g))}</small></span><span class="st">${'⭐'.repeat(st)+'☆'.repeat(3-st)}</span></button>`}).join('')}</div>`;
+ app.innerHTML=`<div class="intro" style="border-left:8px solid ${L.c}"><span style="font-size:30px">${S.e}</span> <b>పాఠం ${L.n}: ${esc(L.t)}</b> &nbsp;|&nbsp; నేర్చుకునేవి: <b style="color:${L.c}">${esc(S.lt)}</b></div>${list('s',S)}${list('l',L)}`;
+ app.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>startGame(si,b.dataset.set,+b.dataset.j));window.scrollTo(0,0)}
+function startGame(si,set,j){cur={view:'game',si,set,j};clearTimers();stopSpeak();const o=objOf(si,set),g=o.games[j];ttl.textContent=`${o.t} – ${gName(g)}`;window.scrollTo(0,0);
+ G[g.type](o,g,(score,total)=>finish(si,set,j,score,total))}
+function finish(si,set,j,score,total){clearTimers();const o=objOf(si,set),r=total?score/total:1;const st=r>=.9?3:r>=.6?2:1;saveStar(key(set,o.n,j),st);tone(true);confetti();
+ const msg=st===3?'అద్భుతం! 👏':st===2?'చాలా బాగుంది! 👍':'బాగుంది! మళ్ళీ ప్రయత్నించు 💪';speak(msg);
+ const next=j+1<o.games.length;
+ app.innerHTML=`<div class="res"><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>${msg}</h2><p style="font-size:19px">మార్కులు: ${score} / ${total}</p><button class="bigbtn o" id="again">🔁 మళ్ళీ ఆడు</button>${next?`<button class="bigbtn" id="nx">తరువాతి ఆట ➡</button>`:''}<button class="bigbtn p" id="lst">📋 ఆటల జాబితా</button></div>`;
+ again.onclick=()=>startGame(si,set,j);if(next)nx.onclick=()=>startGame(si,set,j+1);lst.onclick=()=>openLesson(si)}
+
+home();
+</script>
+</body>
+</html>
